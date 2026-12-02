@@ -1,0 +1,4 @@
+vmlinux.h
+/build/
+*.txt
+.clangd
