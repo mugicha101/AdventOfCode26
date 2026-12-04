@@ -69,7 +69,6 @@ static __always_inline void delete_entry(pid_t pid) {
 
   size_t i;
   bpf_for(i, 0, MAX_TASK_ENTRIES) {
-    // Keep the zero stores separate; LLVM's arena memset loses the address-space cast.
     struct task_entry __arena *cand = &aa.entries[i];
     if (cand->owner_pid != pid) continue;
 
