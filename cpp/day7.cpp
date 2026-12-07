@@ -1,16 +1,17 @@
 #include "./setup.h"
+#include <eigen3/Eigen/src/Core/Matrix.h>
 
-void dump(const unordered_map<string,int> &idmap, Eigen::VectorXd &pos, const string &target) {
+void dump(const unordered_map<string,int> &idmap, Eigen::MatrixXd &pos, const string &target) {
     auto it = idmap.find(target);
     assert(it != idmap.end());
-    cout << (int)round(pos(it->second*2)) << "," << (int)round(pos(it->second*2+1)) << "\n";
+    cout << (int)round(pos(it->second,0)) << "," << (int)round(pos(it->second,1)) << "\n";
 }
 
-void solveA(const unordered_map<string,int> &idmap, Eigen::VectorXd &pos) {
+void solveA(const unordered_map<string,int> &idmap, Eigen::MatrixXd &pos) {
     dump(idmap, pos, "SHOVEL");
 }
 
-void solveB(const unordered_map<string,int> &idmap, Eigen::VectorXd &pos) {
+void solveB(const unordered_map<string,int> &idmap, Eigen::MatrixXd &pos) {
     dump(idmap, pos, "X");
 }
 
@@ -60,42 +61,36 @@ int main() {
             getId(segs[5]);
         }
     }
-    Eigen::MatrixXd A = Eigen::MatrixXd::Zero(rels.size() * 2, idmap.size() * 2);
-    Eigen::VectorXd b = Eigen::VectorXd::Zero(rels.size() * 2);
+    Eigen::MatrixXd A = Eigen::MatrixXd::Zero(rels.size(), idmap.size());
+    Eigen::MatrixXd b = Eigen::MatrixXd::Zero(rels.size(),2);
     for (int i = 0; i < rels.size(); ++i) {
         vector<string> &segs = rels[i];
         int curr = idmap[segs[0]];
         if (segs.size() == 4) {
             // is at
             auto [x,y] = parseCoord(segs[3]);
-            A(i*2,curr*2) = 1;
-            A(i*2+1,curr*2+1) = 1;
-            b(i*2) = x;
-            b(i*2+1) = y;
+            A(i,curr) = 1;
+            b(i,0) = x;
+            b(i,1) = y;
         } else if (segs.size() == 5) {
             // rel to
             int other = idmap[segs[4]];
             auto [dx,dy] = parseCoord(segs[2]);
-            A(i*2,curr*2) = 1;
-            A(i*2,other*2) = -1;
-            A(i*2+1,curr*2+1) = 1;
-            A(i*2+1,other*2+1) = -1;
-            b(i*2) = dx;
-            b(i*2+1) = dy;
+            A(i,curr) = 1;
+            A(i,other) = -1;
+            b(i,0) = dx;
+            b(i,1) = dy;
         } else {
             // between
             assert(segs.size() == 6);
             int a = idmap[segs[3]];
             int b = idmap[segs[5]];
-            A(i*2,curr*2) = 2;
-            A(i*2,a*2) = -1;
-            A(i*2,b*2) = -1;
-            A(i*2+1,curr*2+1) = 2;
-            A(i*2+1,a*2+1) = -1;
-            A(i*2+1,b*2+1) = -1;
+            A(i,curr) = 2;
+            A(i,a) = -1;
+            A(i,b) = -1;
         }
     }
-    Eigen::VectorXd pos = A.fullPivLu().solve(b);
+    Eigen::MatrixXd pos = A.fullPivLu().solve(b);
     solveA(idmap, pos);
     solveB(idmap, pos);
 }
