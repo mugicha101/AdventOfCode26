@@ -1,5 +1,4 @@
 #include "./setup.h"
-#include <eigen3/Eigen/src/Core/Matrix.h>
 
 void dump(const unordered_map<string,int> &idmap, Eigen::MatrixXd &pos, const string &target) {
     auto it = idmap.find(target);
