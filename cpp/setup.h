@@ -1,6 +1,7 @@
 #define _USE_MATH_DEFINES
 #include <bits/stdc++.h>
 #include <bits/extc++.h>
+#include <eigen3/Eigen/Dense>
 
 using namespace std;
 using namespace std::chrono_literals;
