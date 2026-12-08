@@ -11,29 +11,21 @@ void solveA(string s, int off, int len) {
 
 void solveB(string s, ll off, int len) {
     off += 100000000000000LL;
+    ll k = s.size();
 
-    // resolve each char using constructed list of recursive copy intervals
-    vector<array<ll,3>> itvs; // abs offset, copy start, copy end
-    itvs.push_back({0,0,(ll)s.size()-1});
-    ll sl = s.size();
-    for (ll n = 1; sl < off + len; ++n) {
-        itvs.push_back({sl, n-1, n*2-2});
-        sl += n;
-    }
+    // for each char, resolve which copy op its in and go to its source
+    // nth op appends at k + sum(1..<n) = k + n*(n-1)/2
+    // need k + n * (n-1) / 2 >= t where t is current index being resolved
+    //      n^2 - n + 2k - 2t >= 0
+    //      n >= 1 + sqrt(1 - 8k + 8t) / 2
     for (ll i = off; i < off + len; ++i) {
         ll t = i;
         while (t >= s.size()) {
-            int l = 0;
-            int r = itvs.size()-1;
-            while (l != r) {
-                int m = (l + r + 1) >> 1;
-                if (t >= itvs[m][0]) l = m;
-                else {
-                    r = m-1;
-                }
-            }
-            auto [absOff, itvStart, itvEnd] = itvs[l];
-            t = itvEnd - (t - absOff);
+            ll n = floor((1.L + sqrt((ld)(1LL - 8 * k + 8 * t))) * 0.5L);
+            ll absOff = k + n * (n-1) / 2;
+            ll cpEnd = n * 2 - 2;
+            assert(t >= absOff && t < absOff + n);
+            t = cpEnd - (t - absOff);
         }
         cout << s[t];
     }
