@@ -24,26 +24,35 @@ int solve(const string &s) {
 }
 
 void solveA(const vector<string> &input) {
+    START_A
     int res = 0;
     for (auto &s : input) {
         res += solve(s);
     }
+    END_A
+
     cout << res << "\n";
 }
 
 void solveB(const vector<string> &input) {
+    START_B
     string s;
     for (const string &t : input) s += t;
-    cout << solve(s) << "\n";
+    int res = solve(s);
+    END_B
+
+    cout << res << "\n";
 }
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     vector<string> input(1);
     while (cin >> input.back()) input.emplace_back();
     input.pop_back();
+    END_SETUP
 
     solveA(input);
     solveB(input);

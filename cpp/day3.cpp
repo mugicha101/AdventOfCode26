@@ -1,6 +1,7 @@
 #include "./setup.h"
 
 void solveA(const vector<string> &grid) {
+    START_A
     int rows = grid.size();
     int cols = grid[0].size();
     int res = 0;
@@ -14,10 +15,13 @@ void solveA(const vector<string> &grid) {
             }
         }
     }
+    END_A
+    
     cout << res << "\n";
 }
 
 void solveB(const vector<string> &grid) {
+    START_B
     int rows = grid.size();
     int cols = grid[0].size();
     int res = 0;
@@ -50,16 +54,22 @@ void solveB(const vector<string> &grid) {
             }
         }
     }
-    cout << res / 4 << "\n";
+    res /= 4;
+    END_B
+
+    cout << res << "\n";
 }
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     vector<string> grid(1);
     while (cin >> grid.back()) grid.emplace_back();
     grid.pop_back();
+    END_SETUP
+
     solveA(grid);
     solveB(grid);
 }

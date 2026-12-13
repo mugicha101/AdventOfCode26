@@ -225,7 +225,7 @@ bool constrain(vector<string> &grid, vector<vector<array<int,4>>> &stat) {
     return succ;
 }
 
-void solve(vector<string> &grid, bool partB) {
+ll solve(vector<string> &grid, bool partB) {
     int rows = grid.size();
     int cols = grid[0].size();
 
@@ -244,24 +244,34 @@ void solve(vector<string> &grid, bool partB) {
         }
         assert(all_of(all(grid), [](string &row) { return row.find('.') == string::npos; }));
     }
-    cout << calcCost(grid) << "\n";
+    return calcCost(grid);
 }
 
 void solveA(vector<string> grid) {
-    solve(grid, false);
+    START_A
+    ll res = solve(grid, false);
+    END_A
+
+    cout << res << "\n";
 }
 
 void solveB(vector<string> grid) {
-    solve(grid, true);
+    START_B
+    ll res = solve(grid, true);
+    END_B
+    
+    cout << res << "\n";
 }
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     vector<string> grid(1);
     while (cin >> grid.back()) grid.emplace_back();
     grid.pop_back();
+    END_SETUP
 
     solveA(grid);
     solveB(grid);

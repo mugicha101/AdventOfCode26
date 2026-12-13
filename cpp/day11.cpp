@@ -70,14 +70,19 @@ struct Assignment {
 };
 
 void solveA(const vector<Assignment> &asns) {
+    START_A
     ll acc = 2026;
     for (auto &asn : asns) {
         acc = asn.eval(acc);
     }
+    END_A
+
     cout << acc << "\n";
 }
 
 void solveB(const vector<Assignment> &asns) {
+    START_B
+
     // 163 assignments, 89 conditionals
     // basic inversion from end value has branching factor of 2 per conditional
     // forward interval eval should also have high branching factor
@@ -111,6 +116,8 @@ void solveB(const vector<Assignment> &asns) {
     for (const auto &itv : curr) {
         res += itv[1] + 1 - itv[0];
     }
+    END_B
+    
     cout << res << "\n";
 }
 
@@ -118,6 +125,7 @@ int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     vector<Assignment> assignments;
     string s;
     while (getline(cin, s)) {
@@ -157,6 +165,7 @@ int main() {
 
         assignments.emplace_back(cond, condVal, numVal, accNeg);
     }
+    END_SETUP
 
     solveA(assignments);
     solveB(assignments);

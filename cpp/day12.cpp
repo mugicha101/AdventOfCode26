@@ -123,6 +123,7 @@ int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
     
+    START_SETUP
     uint8_t idMap[256] = {};
     memset(idMap, UINT8_MAX, sizeof(idMap));
     vector<Room> rooms;
@@ -157,6 +158,7 @@ int main() {
         assert(rooms[id].mun.size() == rooms[id].rec.size());
         assert(rooms[id].rec.size() == rooms[0].rec.size());
     }
+    END_SETUP
 
     // for (const Room &rm : rooms) {
     //     rm.dump(rooms);
@@ -174,6 +176,7 @@ int main() {
     // shortest path only needs 4 sides
     // at recursive layer i, only need shortest path to (row, col, side of inner tile)
 
+    START_A
     int n = rooms[0].mun.size();
     vector<Layer> curr(rooms.size(), Layer(n)), next(rooms.size(), Layer(n));
     for (int i = 0; i < rooms.size(); ++i) {
@@ -187,5 +190,7 @@ int main() {
 
         // ensure that only opening are midpoints
     }
+    END_A
+    
     cout << curr[idMap['T']].sp[0][2] << "\n";
 }

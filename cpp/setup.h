@@ -1,3 +1,4 @@
+#include <chrono>
 #define _USE_MATH_DEFINES
 #include <bits/stdc++.h>
 #include <bits/extc++.h>
@@ -151,3 +152,36 @@ struct hash_pair {
 #define pause() this_thread::sleep_for(10ms)
 #define getx(a) a.first
 #define gety(a) a.second
+
+// timing + memory (llm written)
+
+#include <sys/resource.h>
+#include <malloc.h>
+inline chrono::high_resolution_clock::time_point start_Setup, start_A, start_B;
+inline double peakMemoryMB() {
+    ifstream f("/proc/self/status");
+    string s;
+    while (f >> s) {
+        if (s == "VmHWM:") {
+            double kb;
+            f >> kb;
+            return kb / 1024.0;
+        }
+        getline(f, s);
+    }
+    return -1;
+}
+inline void resetPeakMemory() {
+    malloc_trim(0);
+    ofstream("/proc/self/clear_refs") << '5';
+}
+
+#define START_TIMER(x) resetPeakMemory(); auto start_##x = chrono::high_resolution_clock::now();
+#define END_TIMER(x) cerr << #x << ": " << chrono::duration<double, milli>(chrono::high_resolution_clock::now() - start_##x).count() << " ms, " << peakMemoryMB() << " MB\n";
+
+#define START_SETUP START_TIMER(Setup)
+#define END_SETUP   END_TIMER(Setup)
+#define START_A     START_TIMER(A)
+#define END_A       END_TIMER(A)
+#define START_B     START_TIMER(B)
+#define END_B       END_TIMER(B)

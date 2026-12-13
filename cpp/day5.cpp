@@ -36,28 +36,37 @@ void dfs(unordered_set<int> &seen, const vector<array<char,3>> &ops, int curr, i
     }
 }
 
-void solve(const vector<array<char,3>> &ops) {
+int solve(const vector<array<char,3>> &ops) {
     unordered_set<int> seen;
     dfs(seen, ops, 0, 0);
     int res = 0;
     for (int x : seen) res += x;
-    cout << res << "\n";
+    return res;
 }
 
 void solveA(const vector<array<char,3>> &ops) {
+    START_A
     partB = false;
-    solve(ops);
+    int res = solve(ops);
+    END_A
+    
+    cout << res << "\n";
 }
 
 void solveB(const vector<array<char,3>> &ops) {
+    START_B
     partB = true;
-    solve(ops);
+    int res = solve(ops);
+    END_B
+
+    cout << res << "\n";
 }
 
 int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     string s;
     vector<array<char,3>> ops; // 0: push, 1: mult, 2: div, 3: replace, 4: oct, 5: back
     string::iterator it;
@@ -79,6 +88,8 @@ int main() {
             assert(false);
         }
     }
+    END_SETUP
+
     solveA(ops);
     solveB(ops);
 }

@@ -18,6 +18,7 @@ int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     string s;
     unordered_map<string,int> idmap;
     vector<string> label;
@@ -60,6 +61,10 @@ int main() {
             getId(segs[5]);
         }
     }
+    END_SETUP
+
+    START_A
+    START_B
     Eigen::MatrixXd A = Eigen::MatrixXd::Zero(rels.size(), idmap.size());
     Eigen::MatrixXd b = Eigen::MatrixXd::Zero(rels.size(),2);
     for (int i = 0; i < rels.size(); ++i) {
@@ -90,6 +95,9 @@ int main() {
         }
     }
     Eigen::MatrixXd pos = A.fullPivLu().solve(b);
+    END_A
+    END_B
+    
     solveA(idmap, pos);
     solveB(idmap, pos);
 }

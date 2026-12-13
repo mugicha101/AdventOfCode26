@@ -2,6 +2,7 @@
 
 
 void solveA(const vector<vector<string>> &grids) {
+    START_A
     ll res = 1;
     for (vector<string> grid : grids) {
         int rows = grid.size();
@@ -38,6 +39,8 @@ void solveA(const vector<vector<string>> &grids) {
         }
         res *= cost;
     }
+    END_A
+    
     cout << res << "\n";
 }
 
@@ -66,6 +69,7 @@ struct State {
 };
 
 void solveB(const vector<vector<string>> &grids) {
+    START_B
     ll res = 1;
     for (vector<string> grid : grids) {
         int rows = grid.size();
@@ -141,6 +145,8 @@ void solveB(const vector<vector<string>> &grids) {
             check(0,1);
         }
     }
+    END_B
+
     cout << res << "\n";
 }
 
@@ -148,12 +154,14 @@ int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     vector<vector<string>> grids(1);
     string s;
     while (getline(cin, s)) {
         if (s.size() == 0) grids.emplace_back();
         else grids.back().push_back(s);
     }
+    END_SETUP
 
     solveA(grids);
     solveB(grids);

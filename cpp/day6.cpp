@@ -1,8 +1,11 @@
 #include "./setup.h"
 
 void solveA(const vector<vector<int>> &adj) {
+    START_A
+
     // if adjacent to 2, must be corner
     // BFSing from corners will eventually leave just the center
+    
     queue<int> q;
     vector<bool> seen(adj.size());
     for (int i = 0; i < adj.size(); ++i) {
@@ -21,10 +24,14 @@ void solveA(const vector<vector<int>> &adj) {
             q.push(next);
         }
     }
+    END_A
+
     cout << q.front()+1 << "\n";
 }
 
 void solveB(const vector<vector<int>> &adj) {
+    START_B
+    
     // fix positions of corners
     // find positions by determining distance to each corner
     // transform to match fixed positions
@@ -148,6 +155,8 @@ void solveB(const vector<vector<int>> &adj) {
         y += act[0][1];
         pos[i] = {x,y};
     }
+    END_B
+
     cout << pos[2025].first << "," << pos[2025].second << "\n";
 }
 
@@ -155,8 +164,8 @@ int main() {
     cin.tie(0)->sync_with_stdio(0);
     cout << fixed << setprecision(9);
 
+    START_SETUP
     vector<vector<int>> adj;
-
     string s;
     while (getline(cin, s)) {
         s += ';';
@@ -175,6 +184,7 @@ int main() {
             adj[vals[i]].push_back(vals[0]);
         }
     }
+    END_SETUP
 
     solveA(adj);
     solveB(adj);
